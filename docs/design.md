@@ -327,27 +327,28 @@ gh auth login
 
 #### Part G: Create the project folder (5 minutes)
 
-1. Open File Explorer (**Windows key + E**) and go to **Documents**.
+1. Open File Explorer (**Windows key + E**) and click **This PC** → **Local Disk (C:)**. Don't use Documents or Desktop: on many Windows laptops OneDrive syncs those, which slows the project down and can lock files.
 2. Turn on file extensions so you can see real file names: click **View** → **Show** → **File name extensions**.
-3. Right-click an empty space → **New** → **Folder**, and name it `vc-sim`.
-4. Open `vc-sim` and create another folder inside it called `docs`.
-5. Save the CLAUDE.md file: in this Claude chat, click the download button on the **CLAUDE.md** file card. Move it from **Downloads** into `Documents\vc-sim`. The name must be exactly `CLAUDE.md`; if it shows `CLAUDE.md.txt`, rename it.
-6. Export this doc: click **⋯** beside the doc's name at the top → **Export** → **Markdown**. Move the file into `Documents\vc-sim\docs` and rename it `design.md`.
+3. Right-click an empty space → **New** → **Folder**, and name it `dev`. Open it and create another folder inside called `vc-sim`.
+4. Open `vc-sim` and create a folder inside it called `docs`.
+5. Save the CLAUDE.md file: in this Claude chat, click the download button on the **CLAUDE.md** file card. Move it from **Downloads** into `C:\dev\vc-sim`. The name must be exactly `CLAUDE.md`; if it shows `CLAUDE.md.txt`, rename it.
+6. Export this doc: click **⋯** beside the doc's name at the top → **Export** → **Markdown**. Move the file into `C:\dev\vc-sim\docs` and rename it `design.md`.
 
 **Check:** your folder looks exactly like this:
 
 ```text
-Documents\
-  vc-sim\
-    CLAUDE.md
-    docs\
-      design.md
+C:\
+  dev\
+    vc-sim\
+      CLAUDE.md
+      docs\
+        design.md
 ```
 
 #### Part H: Start your first Claude Code session (20 to 30 minutes, mostly Claude working)
 
 1. Open the Claude desktop app and click the **Code** tab at the top. It needs a paid Claude plan.
-2. When it asks for a project folder, choose `Documents\vc-sim`.
+2. When it asks for a project folder, choose `C:\dev\vc-sim`.
 3. Copy the **Session 1** prompt from the next section, paste it into the message box, and press **Enter**.
 4. Claude explains each step, then asks your permission before it runs a command or changes a file. Read its one-line description and click to allow. If you don't understand a request, type "What does this do?" before allowing it.
 5. When the game runs locally, Claude gives you an address like `http://localhost:5173`. Open it in your browser. "localhost" means the page is running on your own laptop.
@@ -429,3 +430,120 @@ Same approach: worked example, my prediction, tests, then code.
 ```
 
 After each session, open the game or the test results and check you understand what changed before moving on.
+
+### The routine for every session after that
+
+Every session from milestone 3 onwards follows the same five steps.
+
+1. **Open.** In the Code tab, open `C:\dev\vc-sim`. Glance at the usage ring so you know how much allowance you have left.
+2. **Prompt.** Paste the next session prompt from the list below. Claude reads CLAUDE.md and the design doc by itself.
+3. **Approve the plan.** Claude shows a short plan first. Ask about anything unclear, then say "go".
+4. **Check it yourself.** Ask Claude to start the game ("start the dev server"), then open the `localhost` link and click through what was built. For engine work, ask it to "run the tests and show me the results".
+5. **Close.** Type: "Update the Current status line in CLAUDE.md, commit and push." Then type `/clear`.
+
+Keep a file called `docs/playtest-notes.md` for anything that feels wrong, confusing or boring while you play. Claude can work through it in a later session.
+
+### Session prompts for milestones 3 to 9
+
+Most milestones take one or two sessions. If a session ends with a milestone half-done, start the next one with "Read CLAUDE.md and carry on with milestone N where we left off."
+
+**Milestone 3, part 1: startup generator**
+
+```text
+Milestone 3, part 1: the startup generator in src/engine/sim. Each
+startup gets the fields in the design doc (Startups and deal flow),
+a hidden true quality, and observed metrics equal to the true value
+plus noise, all from the seeded RNG. Put sectors and founder traits
+in src/data. Test that the same seed gives the same startups and that
+quality varies. Show me one example of how the noise works.
+```
+
+**Milestone 3, part 2: deal flow screen**
+
+```text
+Milestone 3, part 2: the first real screen. A deal flow inbox showing
+this month's pitches by channel, a pitch detail view, and Pass and
+Take meeting buttons. Keep the styling simple and clean. Start the
+dev server so I can click through it.
+```
+
+**Milestone 4, part 1: time blocks and diligence**
+
+```text
+Milestone 4, part 1: monthly time blocks and the diligence actions in
+the design doc. Each action costs time blocks and narrows the noise on
+one area. Show what I know about each metric as a range that tightens
+as I do more diligence.
+```
+
+**Milestone 4, part 2: memo and investment committee**
+
+```text
+Milestone 4, part 2: the investment memo (thesis, key risks, market
+size, and a VC method valuation with a show-the-maths panel) and the
+investment committee decision, where a senior partner gives short
+feedback on the memo's weak points.
+```
+
+**Milestone 5: term sheet and cap table**
+
+```text
+Milestone 5: the term sheet screen, using the finance engine from
+milestone 2. The founder accepts, counters or walks away depending on
+competing offers, and aggressive terms cost reputation. Show the cap
+table before and after the round, with show-the-maths on every number.
+```
+
+After milestone 5, play through a few months yourself and write down what feels wrong before building further.
+
+**Milestone 6, part 1: monthly simulation**
+
+```text
+Milestone 6, part 1: advanceMonth for the portfolio. Companies grow
+or stall from true quality, market, macro and support, then raise
+(up, flat or down), exit or shut down. Add a script that simulates
+1,000 companies and prints the spread of outcomes, so we can tune it
+towards a power law.
+```
+
+**Milestone 6, part 2: follow-on decisions**
+
+```text
+Milestone 6, part 2: follow-on decisions. When a portfolio company
+raises, I choose whether to use pro rata from the fund's reserves.
+Show the reserves remaining and the effect on my ownership.
+```
+
+**Milestone 7: fund dashboard**
+
+```text
+Milestone 7: the fund dashboard. TVPI, DPI and net IRR, a J-curve
+chart, and the four-step carry waterfall from the design doc. Add a
+test that the fund's numbers reconcile with the sum of its companies.
+```
+
+**Milestone 8: you as a person**
+
+```text
+Milestone 8: the player layer from the design doc. Reputation,
+network, judgement, energy and life stats, the career ladder with
+promotion rules, salary and personal carry, and a handful of life
+events stored in src/data.
+```
+
+**Milestone 9, part 1: save, codex and post-mortems**
+
+```text
+Milestone 9, part 1: save and load (browser storage plus export to a
+file), the concept codex that unlocks entries as I meet them, and a
+post-mortem screen for every exit or write-off.
+```
+
+**Milestone 9, part 2 onwards: balancing**
+
+```text
+Read docs/playtest-notes.md. Pick the three issues that most hurt
+the fun or the learning, propose fixes, and make them once I agree.
+```
+
+Repeat that last prompt until a full 10-year career is fun to replay. Version 1 is then done. Come back to the chat with your playtest notes to plan version 2.
