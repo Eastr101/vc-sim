@@ -56,4 +56,4 @@ I'm on Windows (PowerShell).
 9. Save/load, codex, post-mortems, balancing
 
 ## Current status
-Milestone: 2 (not started). Milestone 1 done: live at https://eastr101.github.io/vc-sim/ Update this line at the end of each session.
+Milestone: 2 in progress. Part 1 done (cap table, priced round, option pool shuffle); next is part 2 (VC method, waterfall, fund metrics). Milestone 1 done: live at https://eastr101.github.io/vc-sim/ Update this line at the end of each session.
