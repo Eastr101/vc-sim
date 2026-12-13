@@ -67,9 +67,12 @@ function qualityScore(rng: Rng, quality: number, base: number, weight: number, s
   return clamp(base + weight * quality + spread * rng.normal(), 0, 1);
 }
 
-export function generateStartup(rng: Rng, id: string): Startup {
-  // Skewed low: mean 0.4, most startups are mediocre, a few are great.
-  const q = rng.next() ** 1.5;
+/**
+ * qualityExponent tilts quality: q = random^exponent, mean 1 / (1 + exponent).
+ * Default 1.5 gives mean 0.4: most startups are mediocre, a few are great.
+ */
+export function generateStartup(rng: Rng, id: string, qualityExponent = 1.5): Startup {
+  const q = rng.next() ** qualityExponent;
 
   const sector = rng.pick(SECTORS);
   const stage = rng.pick(STAGES);
