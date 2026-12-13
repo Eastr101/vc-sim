@@ -56,4 +56,4 @@ I'm on Windows (PowerShell).
 9. Save/load, codex, post-mortems, balancing
 
 ## Current status
-Milestone: 1 (not started). Update this line at the end of each session.
+Milestone: 2 (not started). Milestone 1 done: live at https://eastr101.github.io/vc-sim/ Update this line at the end of each session.
