@@ -56,4 +56,4 @@ I'm on Windows (PowerShell).
 9. Save/load, codex, post-mortems, balancing
 
 ## Current status
-Milestone: 3 (not started). Milestone 2 done: cap table, priced round, option pool shuffle, VC method, 1x non-participating waterfall (pari passu), TVPI/DPI/RVPI and monthly IRR, all tested. Milestone 1 done: live at https://eastr101.github.io/vc-sim/ Update this line at the end of each session.
+Milestone: 3, part 1 done (seeded RNG in src/engine/rng.ts; startup generator in src/engine/sim with hidden trueQuality and Metric {trueValue, observed, sigma, kind}; data in src/data). Next: part 2, deal flow screen. Note: startup ids are "s1..sN" per call, so they need to become unique across months. Milestone 2 done: cap table, priced round, option pool shuffle, VC method, 1x non-participating waterfall (pari passu), TVPI/DPI/RVPI and monthly IRR, all tested. Milestone 1 done: live at https://eastr101.github.io/vc-sim/ Update this line at the end of each session.
